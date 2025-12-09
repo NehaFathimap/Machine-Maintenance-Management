@@ -1,0 +1,109 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{ML}-{YY}-{####}",
+ "creation": "2025-12-09 09:49:03.316411",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_zyip",
+  "machine",
+  "technician",
+  "column_break_yqwc",
+  "maintenance_date",
+  "status",
+  "section_break_nrfj",
+  "service_parts",
+  "total_cost",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_zyip",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "machine",
+   "fieldtype": "Link",
+   "label": "Machine",
+   "options": "Machine"
+  },
+  {
+   "fieldname": "technician",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Technician",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "column_break_yqwc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "maintenance_date",
+   "fieldtype": "Date",
+   "label": "Maintenance Date"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending\nIn Progress\nCompleted\nOverdue"
+  },
+  {
+   "fieldname": "section_break_nrfj",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "service_parts",
+   "fieldtype": "Table",
+   "label": "Service Parts",
+   "options": "Service Parts"
+  },
+  {
+   "fieldname": "total_cost",
+   "fieldtype": "Currency",
+   "label": "Total Cost"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Maintenance Log",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-12-09 19:57:23.684716",
+ "modified_by": "Administrator",
+ "module": "Maintenance Management",
+ "name": "Maintenance Log",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
