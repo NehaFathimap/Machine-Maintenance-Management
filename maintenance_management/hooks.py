@@ -82,14 +82,16 @@ app_license = "mit"
 # Installation
 # ------------
 
-# before_install = "maintenance_management.install.before_install"
-# after_install = "maintenance_management.install.after_install"
+# before_uninstall = "maintenance_management.uninstall.before_uninstall"
+after_install = "maintenance_management.setup.after_install"
+after_migrate = "maintenance_management.setup.after_migrate"
+
 
 # Uninstallation
 # ------------
 
-# before_uninstall = "maintenance_management.uninstall.before_uninstall"
-# after_uninstall = "maintenance_management.uninstall.after_uninstall"
+before_uninstall = "maintenance_anagement.setup.before_uninstall"
+
 
 # Integration Setup
 # ------------------
@@ -137,18 +139,16 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Employee": {
+		"after_insert": "maintenance_management.maintenance_management.custom_scripts.employee.employee.create_employee",
+	}
+}
 
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
+scheduler_events = {
 # 	"all": [
 # 		"maintenance_management.tasks.all"
 # 	],
@@ -158,13 +158,13 @@ app_license = "mit"
 # 	"hourly": [
 # 		"maintenance_management.tasks.hourly"
 # 	],
-# 	"weekly": [
-# 		"maintenance_management.tasks.weekly"
-# 	],
+	"weekly": [
+		"maintenance_management.maintenance_management.doctype.maintenance_log.maintenance_log.send_overdue_maintenance_email"
+	],
 # 	"monthly": [
 # 		"maintenance_management.tasks.monthly"
 # 	],
-# }
+}
 
 # Testing
 # -------
